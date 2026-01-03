@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVIL MONEY EMPIRE</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&family=Rubik+Distressed&family=Metal+Mania&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --void: #050505;
+            --surface: #0c0c0c;
+            --surface-light: #141414;
+            --bone: #a8a8a8;
+            --bone-dim: #5a5a5a;
+            --neon-red: #ff2a2a;
+            --neon-red-dim: #661111;
+            --ember: #ff4400;
+            --bruise: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--void);
+            color: var(--bone);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ===== ENHANCED VHS OVERLAY EFFECTS ===== */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 1px,
+                rgba(0, 0, 0, 0.2) 1px,
+                rgba(0, 0, 0, 0.2) 2px
+            );
+            animation: scanline-scroll 8s linear infinite;
+        }
+
+        @keyframes scanline-scroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 60px; }
+        }
+
+        .noise {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.06;
+            animation: noise-glitch 0.15s steps(3) infinite;
+        }
+
+        @keyframes noise-glitch {
+            0% { transform: translate(0, 0); }
+            33% { transform: translate(-2%, 1%); }
+            66% { transform: translate(1%, -1%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.75) 100%);
+        }
+
+        /* RGB color bleed / chromatic aberration feel */
+        .color-bleed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, 
+                    rgba(255, 0, 0, 0.015) 0%, 
+                    transparent 5%,
+                    transparent 95%,
+                    rgba(0, 255, 255, 0.015) 100%
+                );
+        }
+
+        /* Horizontal glitch line */
+        .glitch-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+            animation: glitch-scan 6s linear infinite;
+        }
+
+        @keyframes glitch-scan {
+            0% { top: -5%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 105%; opacity: 0; }
+        }
+
+        /* Random flicker */
+        .flicker {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            animation: vhs-flicker 4s infinite;
+        }
+
+        @keyframes vhs-flicker {
+            0%, 100% { background: transparent; }
+            92% { background: transparent; }
+            92.5% { background: rgba(255, 255, 255, 0.02); }
+            93% { background: transparent; }
+            97% { background: transparent; }
+            97.3% { background: rgba(0, 0, 0, 0.1); }
+            97.6% { background: transparent; }
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== TAPE DECK FRAME ===== */
+        .tape-deck {
+            background: var(--surface);
+            border: 1px solid var(--bruise);
+            padding: 24px;
+            position: relative;
+        }
+
+        .tape-deck::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,42,42,0.15), transparent);
+        }
+
+        /* ===== TRANSPORT CONTROLS ===== */
+        .transport {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--bruise);
+        }
+
+        .transport-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rec-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'VT323', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-red);
+            letter-spacing: 1px;
+        }
+
+        .rec-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--neon-red);
+            border-radius: 50%;
+            animation: rec-pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 8px var(--neon-red);
+        }
+
+        @keyframes rec-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .counter {
+            font-family: 'VT323', monospace;
+            font-size: 0.8rem;
+            color: var(--bone-dim);
+            letter-spacing: 2px;
+        }
+
+        .transport-right {
+            font-family: 'VT323', monospace;
+            font-size: 0.7rem;
+            color: var(--bone-dim);
+            letter-spacing: 1px;
+        }
+
+        /* ===== LOGO SECTION ===== */
+        .logo-section {
+            text-align: center;
+            padding: 10px 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(255, 42, 42, 0.3));
+            animation: logo-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logo-glow {
+            0% { filter: drop-shadow(0 0 10px rgba(255, 42, 42, 0.25)); }
+            100% { filter: drop-shadow(0 0 20px rgba(255, 42, 42, 0.45)); }
+        }
+
+        /* ===== DISPLAY WINDOW ===== */
+        .display {
+            background: var(--void);
+            border: 1px solid var(--bruise);
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,42,42,0.02) 0%, transparent 50%, rgba(255,42,42,0.01) 100%);
+            pointer-events: none;
+        }
+
+        .artist-name {
+            font-family: 'Metal Mania', cursive;
+            font-size: clamp(1.8rem, 8vw, 2.5rem);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.15;
+            color: var(--bone);
+        }
+
+        .artist-name .line {
+            display: block;
+        }
+
+        .artist-name .line-evil {
+            font-family: 'Rubik Distressed', cursive;
+            color: var(--neon-red);
+            text-shadow: 
+                0 0 20px rgba(255, 42, 42, 0.5),
+                0 0 40px rgba(255, 42, 42, 0.3),
+                2px 2px 0 var(--void);
+            font-size: 0.85em;
+            letter-spacing: 8px;
+            margin-bottom: 2px;
+            animation: text-burn 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes text-burn {
+            0% { text-shadow: 0 0 20px rgba(255, 42, 42, 0.5), 0 0 40px rgba(255, 42, 42, 0.3), 2px 2px 0 var(--void); }
+            100% { text-shadow: 0 0 30px rgba(255, 68, 0, 0.6), 0 0 60px rgba(255, 68, 0, 0.4), 2px 2px 0 var(--void); }
+        }
+
+        .artist-name .line-money {
+            font-size: 1.2em;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 0 var(--void);
+        }
+
+        .artist-name .line-empire {
+            font-family: 'Rubik Distressed', cursive;
+            font-size: 0.75em;
+            letter-spacing: 10px;
+            color: var(--bone-dim);
+            margin-top: 2px;
+        }
+
+        /* ===== VU METER ===== */
+        .vu-meter {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--bruise);
+        }
+
+        .vu-bar {
+            width: 8px;
+            height: 20px;
+            background: var(--bruise);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vu-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--neon-red-dim);
+            animation: vu-bounce 0.8s ease-in-out infinite;
+        }
+
+        .vu-bar:nth-child(1)::after { height: 60%; animation-delay: 0s; }
+        .vu-bar:nth-child(2)::after { height: 85%; animation-delay: 0.1s; }
+        .vu-bar:nth-child(3)::after { height: 70%; animation-delay: 0.2s; }
+        .vu-bar:nth-child(4)::after { height: 95%; animation-delay: 0.15s; background: var(--neon-red); box-shadow: 0 0 6px var(--neon-red); }
+        .vu-bar:nth-child(5)::after { height: 75%; animation-delay: 0.25s; }
+        .vu-bar:nth-child(6)::after { height: 55%; animation-delay: 0.3s; }
+        .vu-bar:nth-child(7)::after { height: 80%; animation-delay: 0.05s; }
+        .vu-bar:nth-child(8)::after { height: 65%; animation-delay: 0.2s; }
+
+        @keyframes vu-bounce {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.6); }
+        }
+
+        /* ===== LINKS ===== */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--bruise);
+            border: 1px solid var(--bruise);
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--surface);
+            color: var(--bone);
+            text-decoration: none;
+            font-family: 'Rubik Distressed', cursive;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: transparent;
+            transition: background 0.15s ease;
+        }
+
+        .link:hover {
+            background: var(--surface-light);
+            color: var(--neon-red);
+        }
+
+        .link:hover::before {
+            background: var(--neon-red);
+            box-shadow: 0 0 10px var(--neon-red);
+        }
+
+        .link:hover .link-arrow {
+            transform: translateX(4px);
+            color: var(--neon-red);
+            text-shadow: 0 0 8px var(--neon-red);
+        }
+
+        .link-arrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--bone-dim);
+            transition: all 0.15s ease;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--bruise);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            font-family: 'VT323', monospace;
+            font-size: 0.7rem;
+            color: var(--bone-dim);
+            letter-spacing: 1px;
+        }
+
+        .footer-right {
+            font-family: 'VT323', monospace;
+            font-size: 0.7rem;
+            color: var(--bone-dim);
+            letter-spacing: 1px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 12px;
+            }
+
+            .tape-deck {
+                padding: 16px;
+            }
+
+            .display {
+                padding: 20px 16px;
+            }
+
+            .link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- VHS Overlays -->
+    <div class="overlay">
+        <div class="noise"></div>
+        <div class="scanlines"></div>
+        <div class="color-bleed"></div>
+        <div class="glitch-line"></div>
+        <div class="flicker"></div>
+        <div class="vignette"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="tape-deck">
+            <!-- Transport Controls -->
+            <div class="transport">
+                <div class="transport-left">
+                    <div class="rec-indicator">
+                        <span class="rec-dot"></span>
+                        <span>REC</span>
+                    </div>
+                    <span class="counter">0666</span>
+                </div>
+                <div class="transport-right">SIDE A</div>
+            </div>
+
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo">
+                    <!-- REPLACE src WITH YOUR LOGO PATH -->
+                    <img src="logo.png" alt="Evil Money Empire">
+                </div>
+            </div>
+
+            <!-- Display -->
+            <div class="display">
+                <h1 class="artist-name">
+                    <span class="line line-evil">Evil</span>
+                    <span class="line line-money">Money</span>
+                    <span class="line line-empire">Empire</span>
+                </h1>
+
+                <!-- VU Meter -->
+                <div class="vu-meter">
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                    <div class="vu-bar"></div>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <nav class="links">
+                <a href="#" class="link">
+                    <span>Spotify</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" class="link">
+                    <span>SoundCloud</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" class="link">
+                    <span>YouTube</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" class="link">
+                    <span>Instagram</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" class="link">
+                    <span>Twitter</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" class="link">
+                    <span>Booking</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </nav>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-left">© 2025</div>
+                <div class="footer-right">EVIL MONEY EMPIRE</div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
